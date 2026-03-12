@@ -1,0 +1,19 @@
+{% extends "sklep/base.html" %}
+
+{% block title %}
+Lista produktów
+{% endblock %}
+
+{% block content %}
+<h1>Produkty</h1>
+
+{% for produkt in produkty %}
+  <h2>{{ produkt.name }}</h2>
+
+  <p>
+    Cena: {{ produkt.price }} zł
+  </p>
+
+{% endfor %}
+
+{% endblock %}
