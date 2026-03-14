@@ -1,0 +1,25 @@
+{% extends "sklep/base.html" %}
+
+{% block content %}
+
+<h1>Produkty</h1>
+
+<ul>
+    {% for product in products %}
+    <li>
+
+        <a href="{% url 'sklep:product_detail' product.p_key %}">
+            {{ product.name }}
+        </a>
+
+        {% if product.price > 6000 %}
+        - Produkt premium
+        {% endif %}
+
+    </li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'sklep:categories' %}">Zobacz kategorie</a>
+
+{% endblock %}
